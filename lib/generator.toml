@@ -1,16 +1,63 @@
 [general]
 library_name = "libmagma"
-module_name = "LibMagma"
+module_name = ""  # Empty module_name means no module wrapper (we include into existing module)
 output_file_path = "./LibMagma.jl"
+prologue_file_path = "./LibMagma_prologue.jl"
 use_julia_native_enum_type = true
 extract_c_comment_style = "raw"
 show_c_function_prototype = true
 
+# Symbols that reference undefined CUDA types or MAGMA macros
+# These were previously excluded manually by commenting out the lines in the generated file
+# These exclusions have been copied across to here without considering whether they are still necessary
+output_ignorelist = [
+    "magmaCfma",
+    "magmaCfmaf",
+    "MAGMA_Z_ZERO",
+    "MAGMA_Z_ONE",
+    "MAGMA_Z_HALF",
+    "MAGMA_Z_NEG_ONE",
+    "MAGMA_Z_NEG_HALF",
+    "MAGMA_C_ZERO",
+    "MAGMA_C_ONE",
+    "MAGMA_C_HALF",
+    "MAGMA_C_NEG_ONE",
+    "MAGMA_C_NEG_HALF",
+    # Aliases to undefined v1 functions
+    "magma_crotm",
+    "magma_crotmg",
+    "magma_zrotm",
+    "magma_zrotmg",
+]
+
 [codegen]
+use_ccall_macro = true
 opaque_as_mutable_struct = true
 wrap_variadic_function = true
-
 
 [codegen.macro]
 macro_mode = "basic"
 
+# Custom rewrites section following the example in CUDA.jl
+[rewrites]
+
+# Type aliases: Ptr{T} -> PtrOrCuPtr{T}
+[rewrites.typealias]
+magmaDoubleComplex_ptr = "PtrOrCuPtr{magmaDoubleComplex}"
+magmaDoubleComplex_const_ptr = "PtrOrCuPtr{magmaDoubleComplex}"
+magmaFloatComplex_ptr = "PtrOrCuPtr{magmaFloatComplex}"
+magmaFloatComplex_const_ptr = "PtrOrCuPtr{magmaFloatComplex}"
+magmaDouble_ptr = "PtrOrCuPtr{Cdouble}"
+magmaDouble_const_ptr = "PtrOrCuPtr{Cdouble}"
+magmaFloat_ptr = "PtrOrCuPtr{Cfloat}"
+magmaFloat_const_ptr = "PtrOrCuPtr{Cfloat}"
+
+# Primitive type rewrites
+[rewrites.primitive]
+magma_int_t = "Int64"
+
+# Function argument type rewrites, typically Ptr{Ptr{Cfloat}} -> CuPtr{Ptr{Cfloat}}
+[api.magma_sgemm_batched.argtypes]
+7 = "CuPtr{Ptr{Cfloat}}"
+9 = "CuPtr{Ptr{Cfloat}}"
+12 = "CuPtr{Ptr{Cfloat}}"
