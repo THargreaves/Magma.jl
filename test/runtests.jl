@@ -8,6 +8,7 @@ import LinearAlgebra.LAPACK: gels! as lgels!,gesv! as lgesv!, posv! as lposv!, h
 getrf! as lgetrf!, geqrf! as lgeqrf!, gebrd! as lgebrd!,getri! as lgetri!,geqlf! as lgeqlf!, gelqf! as lgelqf!,getrs! as lgetrs!
 
 @testset "Magma.jl" begin
+    include("queue_tests.jl")
     # Write your tests here.
     @testset "dimension mistach" begin
         for elty in (Float32, Float64, ComplexF32, ComplexF64)
