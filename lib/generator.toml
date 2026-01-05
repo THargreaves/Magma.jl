@@ -59,7 +59,97 @@ magmaFloatComplex = "ComplexF32"
 magmaDoubleComplex = "ComplexF64"
 
 # Function argument type rewrites
+
+# GEMM - General matrix multiply
 [api."magma_𝕏gemm_batched".argtypes]
 7 = "CuPtr{Ptr{T}}"
 9 = "CuPtr{Ptr{T}}"
 12 = "CuPtr{Ptr{T}}"
+
+# HERK - Hermitian rank-k update (c/z only)
+[api."magma_𝕏herk_batched".argtypes]
+6 = "CuPtr{Ptr{T}}"
+9 = "CuPtr{Ptr{T}}"
+
+# TRSM - Triangular solve (magmablas prefix)
+[api."magmablas_𝕏trsm_batched".argtypes]
+8 = "CuPtr{Ptr{T}}"
+10 = "CuPtr{Ptr{T}}"
+
+# POTRF - Cholesky factorization
+[api."magma_𝕏potrf_batched".argtypes]
+3 = "CuPtr{Ptr{T}}"
+
+# POTRS - Cholesky solve
+[api."magma_𝕏potrs_batched".argtypes]
+4 = "CuPtr{Ptr{T}}"
+6 = "CuPtr{Ptr{T}}"
+
+# POSV - Cholesky factor + solve
+[api."magma_𝕏posv_batched".argtypes]
+4 = "CuPtr{Ptr{T}}"
+6 = "CuPtr{Ptr{T}}"
+
+# GETRF - LU factorization
+[api."magma_𝕏getrf_batched".argtypes]
+3 = "CuPtr{Ptr{T}}"
+5 = "CuPtr{Ptr{magma_int_t}}"
+
+# GETRF nopiv - LU without pivoting
+[api."magma_𝕏getrf_nopiv_batched".argtypes]
+3 = "CuPtr{Ptr{T}}"
+
+# GETRS - LU solve
+[api."magma_𝕏getrs_batched".argtypes]
+4 = "CuPtr{Ptr{T}}"
+6 = "CuPtr{Ptr{magma_int_t}}"
+7 = "CuPtr{Ptr{T}}"
+
+# GETRS nopiv - LU solve without pivoting
+[api."magma_𝕏getrs_nopiv_batched".argtypes]
+4 = "CuPtr{Ptr{T}}"
+6 = "CuPtr{Ptr{T}}"
+
+# GESV - LU factor + solve
+[api."magma_𝕏gesv_batched".argtypes]
+3 = "CuPtr{Ptr{T}}"
+5 = "CuPtr{Ptr{magma_int_t}}"
+6 = "CuPtr{Ptr{T}}"
+
+# GESV nopiv - without pivoting
+[api."magma_𝕏gesv_nopiv_batched".argtypes]
+3 = "CuPtr{Ptr{T}}"
+5 = "CuPtr{Ptr{T}}"
+
+# GETRI - Matrix inversion
+[api."magma_𝕏getri_outofplace_batched".argtypes]
+2 = "CuPtr{Ptr{T}}"
+4 = "CuPtr{Ptr{magma_int_t}}"
+5 = "CuPtr{Ptr{T}}"
+
+# GEQRF - QR factorization
+[api."magma_𝕏geqrf_batched".argtypes]
+3 = "CuPtr{Ptr{T}}"
+5 = "CuPtr{Ptr{T}}"
+
+# GELS - Least squares
+[api."magma_𝕏gels_batched".argtypes]
+5 = "CuPtr{Ptr{T}}"
+7 = "CuPtr{Ptr{T}}"
+
+# GBSV - Banded LU factor + solve
+[api."magma_𝕏gbsv_batched".argtypes]
+5 = "CuPtr{Ptr{T}}"
+7 = "CuPtr{Ptr{magma_int_t}}"
+8 = "CuPtr{Ptr{T}}"
+
+# GBTRF - Banded LU factorization
+[api."magma_𝕏gbtrf_batched".argtypes]
+5 = "CuPtr{Ptr{T}}"
+7 = "CuPtr{Ptr{magma_int_t}}"
+
+# GBTRS - Banded triangular solve
+[api."magma_𝕏gbtrs_batched".argtypes]
+6 = "CuPtr{Ptr{T}}"
+8 = "CuPtr{Ptr{magma_int_t}}"
+9 = "CuPtr{Ptr{T}}"

@@ -10369,7 +10369,7 @@ void magma_zherk_batched( magma_uplo_t uplo, magma_trans_t trans, magma_int_t n,
 ```
 """
 function magma_zherk_batched(uplo, trans, n, k, alpha, dA_array, ldda, beta, dC_array, lddc, batchCount, queue)
-    @ccall libmagma.magma_zherk_batched(uplo::magma_uplo_t, trans::magma_trans_t, n::magma_int_t, k::magma_int_t, alpha::Cdouble, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, beta::Cdouble, dC_array::Ptr{Ptr{magmaDoubleComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magma_zherk_batched(uplo::magma_uplo_t, trans::magma_trans_t, n::magma_int_t, k::magma_int_t, alpha::Cdouble, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, beta::Cdouble, dC_array::CuPtr{Ptr{magmaDoubleComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -10460,7 +10460,7 @@ void magmablas_ztrsm_batched( magma_side_t side, magma_uplo_t uplo, magma_trans_
 ```
 """
 function magmablas_ztrsm_batched(side, uplo, transA, diag, m, n, alpha, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magmablas_ztrsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::magmaDoubleComplex, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magmablas_ztrsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::magmaDoubleComplex, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -10629,7 +10629,7 @@ magma_int_t magma_zpotrf_batched( magma_uplo_t uplo, magma_int_t n, magmaDoubleC
 ```
 """
 function magma_zpotrf_batched(uplo, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_zpotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zpotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -10694,7 +10694,7 @@ magma_int_t magma_zpotrs_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t 
 ```
 """
 function magma_zpotrs_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_zpotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zpotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -10707,7 +10707,7 @@ magma_int_t magma_zposv_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t n
 ```
 """
 function magma_zposv_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_zposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -10720,7 +10720,7 @@ magma_int_t magma_zgetrs_batched( magma_trans_t trans, magma_int_t n, magma_int_
 ```
 """
 function magma_zgetrs_batched(trans, n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_zgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -10811,7 +10811,7 @@ magma_int_t magma_zgbsv_batched( magma_int_t n, magma_int_t kl, magma_int_t ku, 
 ```
 """
 function magma_zgbsv_batched(n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -10993,7 +10993,7 @@ magma_int_t magma_zgbtrf_batched( magma_int_t m, magma_int_t n, magma_int_t kl, 
 ```
 """
 function magma_zgbtrf_batched(m, n, kl, ku, dAB_array, lddab, dipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::Ptr{Ptr{magmaDoubleComplex}}, lddab::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddab::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11006,7 +11006,7 @@ magma_int_t magma_zgbtrs_batched( magma_trans_t transA, magma_int_t n, magma_int
 ```
 """
 function magma_zgbtrs_batched(transA, n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11149,7 +11149,7 @@ magma_int_t magma_zgetrf_batched( magma_int_t m, magma_int_t n, magmaDoubleCompl
 ```
 """
 function magma_zgetrf_batched(m, n, dA_array, lda, ipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, ipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, ipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11188,7 +11188,7 @@ magma_int_t magma_zgetri_outofplace_batched( magma_int_t n, magmaDoubleComplex *
 ```
 """
 function magma_zgetri_outofplace_batched(n, dA_array, ldda, dipiv_array, dinvA_array, lddia, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgetri_outofplace_batched(n::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dinvA_array::Ptr{Ptr{magmaDoubleComplex}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgetri_outofplace_batched(n::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dinvA_array::CuPtr{Ptr{magmaDoubleComplex}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11370,7 +11370,7 @@ magma_int_t magma_zgetrf_nopiv_batched( magma_int_t m, magma_int_t n, magmaDoubl
 ```
 """
 function magma_zgetrf_nopiv_batched(m, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11383,7 +11383,7 @@ magma_int_t magma_zgetrs_nopiv_batched( magma_trans_t trans, magma_int_t n, magm
 ```
 """
 function magma_zgetrs_nopiv_batched(trans, n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11396,7 +11396,7 @@ magma_int_t magma_zgesv_nopiv_batched( magma_int_t n, magma_int_t nrhs, magmaDou
 ```
 """
 function magma_zgesv_nopiv_batched(n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11422,7 +11422,7 @@ magma_int_t magma_zgesv_batched( magma_int_t n, magma_int_t nrhs, magmaDoubleCom
 ```
 """
 function magma_zgesv_batched(n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_zgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11617,7 +11617,7 @@ magma_int_t magma_zgeqrf_batched( magma_int_t m, magma_int_t n, magmaDoubleCompl
 ```
 """
 function magma_zgeqrf_batched(m, n, dA_array, lda, dtau_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_zgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, dtau_array::Ptr{Ptr{magmaDoubleComplex}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, lda::magma_int_t, dtau_array::CuPtr{Ptr{magmaDoubleComplex}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -11708,7 +11708,7 @@ magma_int_t magma_zgels_batched( magma_trans_t trans, magma_int_t m, magma_int_t
 ```
 """
 function magma_zgels_batched(trans, m, n, nrhs, dA_array, ldda, dB_array, lddb, hwork, lwork, info, batchCount, queue)
-    @ccall libmagma.magma_zgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, hwork::Ptr{magmaDoubleComplex}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_zgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, hwork::Ptr{magmaDoubleComplex}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -12502,7 +12502,7 @@ void magma_cherk_batched( magma_uplo_t uplo, magma_trans_t trans, magma_int_t n,
 ```
 """
 function magma_cherk_batched(uplo, trans, n, k, alpha, dA_array, ldda, beta, dC_array, lddc, batchCount, queue)
-    @ccall libmagma.magma_cherk_batched(uplo::magma_uplo_t, trans::magma_trans_t, n::magma_int_t, k::magma_int_t, alpha::Cfloat, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, beta::Cfloat, dC_array::Ptr{Ptr{magmaFloatComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magma_cherk_batched(uplo::magma_uplo_t, trans::magma_trans_t, n::magma_int_t, k::magma_int_t, alpha::Cfloat, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, beta::Cfloat, dC_array::CuPtr{Ptr{magmaFloatComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -12593,7 +12593,7 @@ void magmablas_ctrsm_batched( magma_side_t side, magma_uplo_t uplo, magma_trans_
 ```
 """
 function magmablas_ctrsm_batched(side, uplo, transA, diag, m, n, alpha, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magmablas_ctrsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::magmaFloatComplex, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magmablas_ctrsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::magmaFloatComplex, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -12762,7 +12762,7 @@ magma_int_t magma_cpotrf_batched( magma_uplo_t uplo, magma_int_t n, magmaFloatCo
 ```
 """
 function magma_cpotrf_batched(uplo, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_cpotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cpotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -12827,7 +12827,7 @@ magma_int_t magma_cpotrs_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t 
 ```
 """
 function magma_cpotrs_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_cpotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cpotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -12840,7 +12840,7 @@ magma_int_t magma_cposv_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t n
 ```
 """
 function magma_cposv_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_cposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -12853,7 +12853,7 @@ magma_int_t magma_cgetrs_batched( magma_trans_t trans, magma_int_t n, magma_int_
 ```
 """
 function magma_cgetrs_batched(trans, n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_cgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -12944,7 +12944,7 @@ magma_int_t magma_cgbsv_batched( magma_int_t n, magma_int_t kl, magma_int_t ku, 
 ```
 """
 function magma_cgbsv_batched(n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13126,7 +13126,7 @@ magma_int_t magma_cgbtrf_batched( magma_int_t m, magma_int_t n, magma_int_t kl, 
 ```
 """
 function magma_cgbtrf_batched(m, n, kl, ku, dAB_array, lddab, dipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::Ptr{Ptr{magmaFloatComplex}}, lddab::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::CuPtr{Ptr{magmaFloatComplex}}, lddab::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13139,7 +13139,7 @@ magma_int_t magma_cgbtrs_batched( magma_trans_t transA, magma_int_t n, magma_int
 ```
 """
 function magma_cgbtrs_batched(transA, n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13282,7 +13282,7 @@ magma_int_t magma_cgetrf_batched( magma_int_t m, magma_int_t n, magmaFloatComple
 ```
 """
 function magma_cgetrf_batched(m, n, dA_array, lda, ipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, lda::magma_int_t, ipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, lda::magma_int_t, ipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13321,7 +13321,7 @@ magma_int_t magma_cgetri_outofplace_batched( magma_int_t n, magmaFloatComplex **
 ```
 """
 function magma_cgetri_outofplace_batched(n, dA_array, ldda, dipiv_array, dinvA_array, lddia, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgetri_outofplace_batched(n::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dinvA_array::Ptr{Ptr{magmaFloatComplex}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgetri_outofplace_batched(n::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dinvA_array::CuPtr{Ptr{magmaFloatComplex}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13503,7 +13503,7 @@ magma_int_t magma_cgetrf_nopiv_batched( magma_int_t m, magma_int_t n, magmaFloat
 ```
 """
 function magma_cgetrf_nopiv_batched(m, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13516,7 +13516,7 @@ magma_int_t magma_cgetrs_nopiv_batched( magma_trans_t trans, magma_int_t n, magm
 ```
 """
 function magma_cgetrs_nopiv_batched(trans, n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13529,7 +13529,7 @@ magma_int_t magma_cgesv_nopiv_batched( magma_int_t n, magma_int_t nrhs, magmaFlo
 ```
 """
 function magma_cgesv_nopiv_batched(n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13555,7 +13555,7 @@ magma_int_t magma_cgesv_batched( magma_int_t n, magma_int_t nrhs, magmaFloatComp
 ```
 """
 function magma_cgesv_batched(n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_cgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13737,7 +13737,7 @@ magma_int_t magma_cgeqrf_batched( magma_int_t m, magma_int_t n, magmaFloatComple
 ```
 """
 function magma_cgeqrf_batched(m, n, dA_array, lda, dtau_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_cgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, lda::magma_int_t, dtau_array::Ptr{Ptr{magmaFloatComplex}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, lda::magma_int_t, dtau_array::CuPtr{Ptr{magmaFloatComplex}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -13828,7 +13828,7 @@ magma_int_t magma_cgels_batched( magma_trans_t trans, magma_int_t m, magma_int_t
 ```
 """
 function magma_cgels_batched(trans, m, n, nrhs, dA_array, ldda, dB_array, lddb, hwork, lwork, info, batchCount, queue)
-    @ccall libmagma.magma_cgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, hwork::Ptr{magmaFloatComplex}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_cgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, hwork::Ptr{magmaFloatComplex}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -14674,7 +14674,7 @@ void magmablas_dtrsm_batched( magma_side_t side, magma_uplo_t uplo, magma_trans_
 ```
 """
 function magmablas_dtrsm_batched(side, uplo, transA, diag, m, n, alpha, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magmablas_dtrsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::Cdouble, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magmablas_dtrsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::Cdouble, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -14843,7 +14843,7 @@ magma_int_t magma_dpotrf_batched( magma_uplo_t uplo, magma_int_t n, double **dA_
 ```
 """
 function magma_dpotrf_batched(uplo, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_dpotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dpotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -14908,7 +14908,7 @@ magma_int_t magma_dpotrs_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t 
 ```
 """
 function magma_dpotrs_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_dpotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dpotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -14921,7 +14921,7 @@ magma_int_t magma_dposv_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t n
 ```
 """
 function magma_dposv_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_dposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -14934,7 +14934,7 @@ magma_int_t magma_dgetrs_batched( magma_trans_t trans, magma_int_t n, magma_int_
 ```
 """
 function magma_dgetrs_batched(trans, n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_dgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15025,7 +15025,7 @@ magma_int_t magma_dgbsv_batched( magma_int_t n, magma_int_t kl, magma_int_t ku, 
 ```
 """
 function magma_dgbsv_batched(n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15207,7 +15207,7 @@ magma_int_t magma_dgbtrf_batched( magma_int_t m, magma_int_t n, magma_int_t kl, 
 ```
 """
 function magma_dgbtrf_batched(m, n, kl, ku, dAB_array, lddab, dipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::Ptr{Ptr{Cdouble}}, lddab::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::CuPtr{Ptr{Cdouble}}, lddab::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15220,7 +15220,7 @@ magma_int_t magma_dgbtrs_batched( magma_trans_t transA, magma_int_t n, magma_int
 ```
 """
 function magma_dgbtrs_batched(transA, n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15363,7 +15363,7 @@ magma_int_t magma_dgetrf_batched( magma_int_t m, magma_int_t n, double **dA_arra
 ```
 """
 function magma_dgetrf_batched(m, n, dA_array, lda, ipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, lda::magma_int_t, ipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, lda::magma_int_t, ipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15402,7 +15402,7 @@ magma_int_t magma_dgetri_outofplace_batched( magma_int_t n, double **dA_array, m
 ```
 """
 function magma_dgetri_outofplace_batched(n, dA_array, ldda, dipiv_array, dinvA_array, lddia, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgetri_outofplace_batched(n::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dinvA_array::Ptr{Ptr{Cdouble}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgetri_outofplace_batched(n::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dinvA_array::CuPtr{Ptr{Cdouble}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15584,7 +15584,7 @@ magma_int_t magma_dgetrf_nopiv_batched( magma_int_t m, magma_int_t n, double **d
 ```
 """
 function magma_dgetrf_nopiv_batched(m, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15597,7 +15597,7 @@ magma_int_t magma_dgetrs_nopiv_batched( magma_trans_t trans, magma_int_t n, magm
 ```
 """
 function magma_dgetrs_nopiv_batched(trans, n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15610,7 +15610,7 @@ magma_int_t magma_dgesv_nopiv_batched( magma_int_t n, magma_int_t nrhs, double *
 ```
 """
 function magma_dgesv_nopiv_batched(n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15636,7 +15636,7 @@ magma_int_t magma_dgesv_batched( magma_int_t n, magma_int_t nrhs, double **dA_ar
 ```
 """
 function magma_dgesv_batched(n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_dgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15818,7 +15818,7 @@ magma_int_t magma_dgeqrf_batched( magma_int_t m, magma_int_t n, double **dA_arra
 ```
 """
 function magma_dgeqrf_batched(m, n, dA_array, lda, dtau_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_dgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, lda::magma_int_t, dtau_array::Ptr{Ptr{Cdouble}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, lda::magma_int_t, dtau_array::CuPtr{Ptr{Cdouble}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -15909,7 +15909,7 @@ magma_int_t magma_dgels_batched( magma_trans_t trans, magma_int_t m, magma_int_t
 ```
 """
 function magma_dgels_batched(trans, m, n, nrhs, dA_array, ldda, dB_array, lddb, hwork, lwork, info, batchCount, queue)
-    @ccall libmagma.magma_dgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, hwork::Ptr{Cdouble}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_dgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, hwork::Ptr{Cdouble}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -16755,7 +16755,7 @@ void magmablas_strsm_batched( magma_side_t side, magma_uplo_t uplo, magma_trans_
 ```
 """
 function magmablas_strsm_batched(side, uplo, transA, diag, m, n, alpha, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magmablas_strsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::Cfloat, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magmablas_strsm_batched(side::magma_side_t, uplo::magma_uplo_t, transA::magma_trans_t, diag::magma_diag_t, m::magma_int_t, n::magma_int_t, alpha::Cfloat, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -16924,7 +16924,7 @@ magma_int_t magma_spotrf_batched( magma_uplo_t uplo, magma_int_t n, float **dA_a
 ```
 """
 function magma_spotrf_batched(uplo, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_spotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_spotrf_batched(uplo::magma_uplo_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -16989,7 +16989,7 @@ magma_int_t magma_spotrs_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t 
 ```
 """
 function magma_spotrs_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_spotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_spotrs_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17002,7 +17002,7 @@ magma_int_t magma_sposv_batched( magma_uplo_t uplo, magma_int_t n, magma_int_t n
 ```
 """
 function magma_sposv_batched(uplo, n, nrhs, dA_array, ldda, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_sposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sposv_batched(uplo::magma_uplo_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17015,7 +17015,7 @@ magma_int_t magma_sgetrs_batched( magma_trans_t trans, magma_int_t n, magma_int_
 ```
 """
 function magma_sgetrs_batched(trans, n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, batchCount, queue)
-    @ccall libmagma.magma_sgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgetrs_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17106,7 +17106,7 @@ magma_int_t magma_sgbsv_batched( magma_int_t n, magma_int_t kl, magma_int_t ku, 
 ```
 """
 function magma_sgbsv_batched(n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgbsv_batched(n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17288,7 +17288,7 @@ magma_int_t magma_sgbtrf_batched( magma_int_t m, magma_int_t n, magma_int_t kl, 
 ```
 """
 function magma_sgbtrf_batched(m, n, kl, ku, dAB_array, lddab, dipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::Ptr{Ptr{Cfloat}}, lddab::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgbtrf_batched(m::magma_int_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, dAB_array::CuPtr{Ptr{Cfloat}}, lddab::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17301,7 +17301,7 @@ magma_int_t magma_sgbtrs_batched( magma_trans_t transA, magma_int_t n, magma_int
 ```
 """
 function magma_sgbtrs_batched(transA, n, kl, ku, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgbtrs_batched(transA::magma_trans_t, n::magma_int_t, kl::magma_int_t, ku::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17444,7 +17444,7 @@ magma_int_t magma_sgetrf_batched( magma_int_t m, magma_int_t n, float **dA_array
 ```
 """
 function magma_sgetrf_batched(m, n, dA_array, lda, ipiv_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, lda::magma_int_t, ipiv_array::Ptr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgetrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, lda::magma_int_t, ipiv_array::CuPtr{Ptr{magma_int_t}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17483,7 +17483,7 @@ magma_int_t magma_sgetri_outofplace_batched( magma_int_t n, float **dA_array, ma
 ```
 """
 function magma_sgetri_outofplace_batched(n, dA_array, ldda, dipiv_array, dinvA_array, lddia, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgetri_outofplace_batched(n::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dinvA_array::Ptr{Ptr{Cfloat}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgetri_outofplace_batched(n::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dinvA_array::CuPtr{Ptr{Cfloat}}, lddia::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17665,7 +17665,7 @@ magma_int_t magma_sgetrf_nopiv_batched( magma_int_t m, magma_int_t n, float **dA
 ```
 """
 function magma_sgetrf_nopiv_batched(m, n, dA_array, lda, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgetrf_nopiv_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, lda::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17678,7 +17678,7 @@ magma_int_t magma_sgetrs_nopiv_batched( magma_trans_t trans, magma_int_t n, magm
 ```
 """
 function magma_sgetrs_nopiv_batched(trans, n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgetrs_nopiv_batched(trans::magma_trans_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17691,7 +17691,7 @@ magma_int_t magma_sgesv_nopiv_batched( magma_int_t n, magma_int_t nrhs, float **
 ```
 """
 function magma_sgesv_nopiv_batched(n, nrhs, dA_array, ldda, dB_array, lddb, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgesv_nopiv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17717,7 +17717,7 @@ magma_int_t magma_sgesv_batched( magma_int_t n, magma_int_t nrhs, float **dA_arr
 ```
 """
 function magma_sgesv_batched(n, nrhs, dA_array, ldda, dipiv_array, dB_array, lddb, dinfo_array, batchCount, queue)
-    @ccall libmagma.magma_sgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::Ptr{Ptr{magma_int_t}}, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgesv_batched(n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dipiv_array::CuPtr{Ptr{magma_int_t}}, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, dinfo_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17899,7 +17899,7 @@ magma_int_t magma_sgeqrf_batched( magma_int_t m, magma_int_t n, float **dA_array
 ```
 """
 function magma_sgeqrf_batched(m, n, dA_array, lda, dtau_array, info_array, batchCount, queue)
-    @ccall libmagma.magma_sgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, lda::magma_int_t, dtau_array::Ptr{Ptr{Cfloat}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgeqrf_batched(m::magma_int_t, n::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, lda::magma_int_t, dtau_array::CuPtr{Ptr{Cfloat}}, info_array::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
@@ -17990,7 +17990,7 @@ magma_int_t magma_sgels_batched( magma_trans_t trans, magma_int_t m, magma_int_t
 ```
 """
 function magma_sgels_batched(trans, m, n, nrhs, dA_array, ldda, dB_array, lddb, hwork, lwork, info, batchCount, queue)
-    @ccall libmagma.magma_sgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::Ptr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cfloat}}, lddb::magma_int_t, hwork::Ptr{Cfloat}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
+    @ccall libmagma.magma_sgels_batched(trans::magma_trans_t, m::magma_int_t, n::magma_int_t, nrhs::magma_int_t, dA_array::CuPtr{Ptr{Cfloat}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cfloat}}, lddb::magma_int_t, hwork::Ptr{Cfloat}, lwork::magma_int_t, info::Ptr{magma_int_t}, batchCount::magma_int_t, queue::magma_queue_t)::magma_int_t
 end
 
 """
