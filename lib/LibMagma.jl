@@ -3,9 +3,6 @@ to_c_type_pairs(va_list) = map(enumerate(to_c_type.(va_list))) do (ind, type)
     :(va_list[$ind]::$type)
 end
 
-# Prologue for LibMagma.jl
-# This file is prepended to the generated bindings
-
 using CUDA: CuPtr, PtrOrCuPtr
 
 
@@ -10281,7 +10278,7 @@ void magma_zgemm_batched( magma_trans_t transA, magma_trans_t transB, magma_int_
 ```
 """
 function magma_zgemm_batched(transA, transB, m, n, k, alpha, dA_array, ldda, dB_array, lddb, beta, dC_array, lddc, batchCount, queue)
-    @ccall libmagma.magma_zgemm_batched(transA::magma_trans_t, transB::magma_trans_t, m::magma_int_t, n::magma_int_t, k::magma_int_t, alpha::magmaDoubleComplex, dA_array::Ptr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, beta::magmaDoubleComplex, dC_array::Ptr{Ptr{magmaDoubleComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magma_zgemm_batched(transA::magma_trans_t, transB::magma_trans_t, m::magma_int_t, n::magma_int_t, k::magma_int_t, alpha::magmaDoubleComplex, dA_array::CuPtr{Ptr{magmaDoubleComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaDoubleComplex}}, lddb::magma_int_t, beta::magmaDoubleComplex, dC_array::CuPtr{Ptr{magmaDoubleComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -12414,7 +12411,7 @@ void magma_cgemm_batched( magma_trans_t transA, magma_trans_t transB, magma_int_
 ```
 """
 function magma_cgemm_batched(transA, transB, m, n, k, alpha, dA_array, ldda, dB_array, lddb, beta, dC_array, lddc, batchCount, queue)
-    @ccall libmagma.magma_cgemm_batched(transA::magma_trans_t, transB::magma_trans_t, m::magma_int_t, n::magma_int_t, k::magma_int_t, alpha::magmaFloatComplex, dA_array::Ptr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::Ptr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, beta::magmaFloatComplex, dC_array::Ptr{Ptr{magmaFloatComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magma_cgemm_batched(transA::magma_trans_t, transB::magma_trans_t, m::magma_int_t, n::magma_int_t, k::magma_int_t, alpha::magmaFloatComplex, dA_array::CuPtr{Ptr{magmaFloatComplex}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{magmaFloatComplex}}, lddb::magma_int_t, beta::magmaFloatComplex, dC_array::CuPtr{Ptr{magmaFloatComplex}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """
@@ -14534,7 +14531,7 @@ void magma_dgemm_batched( magma_trans_t transA, magma_trans_t transB, magma_int_
 ```
 """
 function magma_dgemm_batched(transA, transB, m, n, k, alpha, dA_array, ldda, dB_array, lddb, beta, dC_array, lddc, batchCount, queue)
-    @ccall libmagma.magma_dgemm_batched(transA::magma_trans_t, transB::magma_trans_t, m::magma_int_t, n::magma_int_t, k::magma_int_t, alpha::Cdouble, dA_array::Ptr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::Ptr{Ptr{Cdouble}}, lddb::magma_int_t, beta::Cdouble, dC_array::Ptr{Ptr{Cdouble}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
+    @ccall libmagma.magma_dgemm_batched(transA::magma_trans_t, transB::magma_trans_t, m::magma_int_t, n::magma_int_t, k::magma_int_t, alpha::Cdouble, dA_array::CuPtr{Ptr{Cdouble}}, ldda::magma_int_t, dB_array::CuPtr{Ptr{Cdouble}}, lddb::magma_int_t, beta::Cdouble, dC_array::CuPtr{Ptr{Cdouble}}, lddc::magma_int_t, batchCount::magma_int_t, queue::magma_queue_t)::Cvoid
 end
 
 """

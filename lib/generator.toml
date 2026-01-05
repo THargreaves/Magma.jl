@@ -56,8 +56,8 @@ magmaFloat_const_ptr = "PtrOrCuPtr{Cfloat}"
 [rewrites.primitive]
 magma_int_t = "Int64"
 
-# Function argument type rewrites, typically Ptr{Ptr{Cfloat}} -> CuPtr{Ptr{Cfloat}}
-[api.magma_sgemm_batched.argtypes]
-7 = "CuPtr{Ptr{Cfloat}}"
-9 = "CuPtr{Ptr{Cfloat}}"
-12 = "CuPtr{Ptr{Cfloat}}"
+# Function argument type rewrites
+[api."magma_𝕏gemm_batched".argtypes]
+7 = "CuPtr{Ptr{T}}"
+9 = "CuPtr{Ptr{T}}"
+12 = "CuPtr{Ptr{T}}"

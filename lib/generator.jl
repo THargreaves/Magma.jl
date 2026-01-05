@@ -1,9 +1,6 @@
 # MAGMA.jl binding generator
 #
 # Usage: julia --project=. generator.jl
-#
-# This script generates Julia bindings for MAGMA using Clang.jl, then applies custom 
-# rewrites specified in the TOML file.
 
 using Clang
 using Clang.Generators
@@ -23,15 +20,9 @@ push!(args, "-fparse-all-comments")
 
 ctx = create_context(headers, args, options)
 
-# Build without printing first (so we can modify the AST)
 build!(ctx, BUILDSTAGE_NO_PRINTING)
 
-"""
-Apply custom rewrites to the generated AST based on TOML configuration.
-Follows the pattern from CUDA.jl's wrap.jl.
-"""
 function rewriter!(ctx, options)
-    # Get rewrite configurations
     typealias_rewrites = get(get(options, "rewrites", Dict()), "typealias", Dict())
     primitive_rewrites = get(get(options, "rewrites", Dict()), "primitive", Dict())
 
@@ -50,14 +41,12 @@ function rewriter!(ctx, options)
             if lhs isa Symbol
                 name = String(lhs)
 
-                # Rewrite type aliases (e.g., magmaFloat_ptr = Ptr{Cfloat} -> PtrOrCuPtr{Cfloat})
                 if haskey(typealias_rewrites, name)
                     new_type = typealias_rewrites[name]
                     inner_expr.args[2] = Meta.parse(new_type)
                     @info "Rewriting typealias $name to $new_type"
                 end
 
-                # Rewrite primitives (e.g., magma_int_t = Cint -> Int64)
                 if haskey(primitive_rewrites, name)
                     new_type = primitive_rewrites[name]
                     inner_expr.args[2] = Meta.parse(new_type)
@@ -68,58 +57,67 @@ function rewriter!(ctx, options)
 
         # Handle function definitions
         if Generators.is_function(node) && !Generators.is_variadic_function(node)
-            # Navigate to ccall expression
-            # Structure: function name(...) @ccall lib.fn(args...)::rettype end
-            if length(expr.args) >= 2 && expr.args[2] isa Expr
-                body = expr.args[2]
-                if length(body.args) >= 1 && body.args[1] isa Expr
-                    ccall_expr = body.args[1]
+            call_expr = expr.args[2].args[1].args[3]
 
-                    # For @ccall macro: ccall_expr.args[3] contains the call
-                    if ccall_expr.head == :macrocall && length(ccall_expr.args) >= 3
-                        call = ccall_expr.args[3]
-                        if call isa Expr && call.head == :(::) && length(call.args) >= 1
-                            fn_call = call.args[1]
-                            if fn_call isa Expr && fn_call.head == :call
-                                # Get function name from lib.fn expression
-                                target_expr = fn_call.args[1]
-                                if target_expr isa Expr && target_expr.head == :. && length(target_expr.args) >= 2
-                                    fn = String(target_expr.args[2].value)
+            target_expr = call_expr.args[1].args[1]
+            fn = String(target_expr.args[2].value)
 
-                                    # Look up API options for this function
-                                    if haskey(options, "api") && haskey(options["api"], fn)
-                                        fn_options = options["api"][fn]
-                                        argtypes = get(fn_options, "argtypes", Dict())
+            # Look up API options for this function
+            fn_options = Dict{String,Any}()
+            templates = Dict{String,Any}()
+            template_types = nothing
+            if haskey(options, "api")
+                names = [fn]
 
-                                        # Apply type rewrites
-                                        arg_exprs = fn_call.args[2:end]
-                                        for (arg, typ) in argtypes
-                                            i = parse(Int, arg)
-                                            if i in 1:length(arg_exprs)
-                                                arg_expr = arg_exprs[i]
-                                                if arg_expr isa Expr && arg_expr.head == :(::) && length(arg_expr.args) >= 2
-                                                    arg_expr.args[2] = Meta.parse(typ)
-                                                    @info "Rewriting $fn argument $i to $typ"
-                                                end
-                                            else
-                                                @warn "Invalid argtypes for $fn: index $arg is out of bounds"
-                                            end
-                                        end
-                                    end
-                                end
+                # Template rewrite: magma_[scdz]gemm_batched -> magma_𝕏gemm_batched
+                # Uses T for the main type and S for the scalar type
+                for name in copy(names), (typcode, (T, S)) in [
+                    "s" => ("Cfloat", "Cfloat"),
+                    "d" => ("Cdouble", "Cdouble"),
+                    "c" => ("magmaFloatComplex", "Cfloat"),
+                    "z" => ("magmaDoubleComplex", "Cdouble")
+                ]
+                    # Match pattern like magma_sgemm or magmablas_sgemm
+                    for prefix in ["magma_", "magmablas_"]
+                        if startswith(name, prefix * typcode)
+                            template_name = prefix * "𝕏" * name[length(prefix)+2:end]
+                            if haskey(options["api"], template_name)
+                                templates[template_name] = ["T" => T, "S" => S]
+                                push!(names, template_name)
                             end
                         end
                     end
                 end
+
+                for name in names
+                    template_types = get(templates, name, nothing)
+                    if haskey(options["api"], name)
+                        fn_options = options["api"][name]
+                        break
+                    end
+                end
+            end
+
+            # Rewrite argument types
+            arg_exprs = call_expr.args[1].args[2:end]
+            argtypes = get(fn_options, "argtypes", Dict())
+            for (arg, typ) in argtypes
+                i = parse(Int, arg)
+                i in 1:length(arg_exprs) || error("invalid argtypes for $fn: index $arg is out of bounds")
+
+                if template_types !== nothing
+                    typ = replace(typ, template_types...)
+                end
+
+                arg_exprs[i].args[2] = Meta.parse(typ)
+                @info "Rewriting $fn argument $i to $typ"
             end
         end
     end
 end
 
-# Apply rewrites
 rewriter!(ctx, options)
 
-# Now print the modified AST
 build!(ctx, BUILDSTAGE_PRINTING_ONLY)
 
 @info "Generation complete. Output written to $(options["general"]["output_file_path"])"
