@@ -584,7 +584,7 @@ function magma_index_copymatrix_async_internal(m, n, dA_src, ldda, dB_dst, lddb,
     @ccall libmagma.magma_index_copymatrix_async_internal(m::magma_int_t, n::magma_int_t, dA_src::magmaIndex_const_ptr, ldda::magma_int_t, dB_dst::magmaIndex_ptr, lddb::magma_int_t, queue::magma_queue_t, func::Ptr{Cchar}, file::Ptr{Cchar}, line::Cint)::Cvoid
 end
 
-const magmaDoubleComplex = Cint
+const magmaDoubleComplex = ComplexF64
 
 const magmaDoubleComplex_ptr = PtrOrCuPtr{magmaDoubleComplex}
 
@@ -746,7 +746,7 @@ function magma_zcopymatrix_async_internal(m, n, dA_src, ldda, dB_dst, lddb, queu
     @ccall libmagma.magma_zcopymatrix_async_internal(m::magma_int_t, n::magma_int_t, dA_src::magmaDoubleComplex_const_ptr, ldda::magma_int_t, dB_dst::magmaDoubleComplex_ptr, lddb::magma_int_t, queue::magma_queue_t, func::Ptr{Cchar}, file::Ptr{Cchar}, line::Cint)::Cvoid
 end
 
-const magmaFloatComplex = Cint
+const magmaFloatComplex = ComplexF32
 
 const magmaFloatComplex_ptr = PtrOrCuPtr{magmaFloatComplex}
 

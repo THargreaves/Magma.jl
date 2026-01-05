@@ -55,6 +55,8 @@ magmaFloat_const_ptr = "PtrOrCuPtr{Cfloat}"
 # Primitive type rewrites
 [rewrites.primitive]
 magma_int_t = "Int64"
+magmaFloatComplex = "ComplexF32"
+magmaDoubleComplex = "ComplexF64"
 
 # Function argument type rewrites
 [api."magma_𝕏gemm_batched".argtypes]
