@@ -79,6 +79,7 @@ magmaDoubleComplex = "ComplexF64"
 # POTRF - Cholesky factorization
 [api."magma_𝕏potrf_batched".argtypes]
 3 = "CuPtr{Ptr{T}}"
+5 = "CuPtr{magma_int_t}"
 
 # POTRS - Cholesky solve
 [api."magma_𝕏potrs_batched".argtypes]
@@ -153,3 +154,57 @@ magmaDoubleComplex = "ComplexF64"
 6 = "CuPtr{Ptr{T}}"
 8 = "CuPtr{Ptr{magma_int_t}}"
 9 = "CuPtr{Ptr{T}}"
+
+# GEMM batched small square
+[api."magmablas_𝕏gemm_batched_smallsq".argtypes]
+7 = "CuPtr{Ptr{T}}"
+11 = "CuPtr{Ptr{T}}"
+16 = "CuPtr{Ptr{T}}"
+
+# GETRF batched small square (no shuffle)
+[api."magma_𝕏getrf_batched_smallsq_noshfl".argtypes]
+2 = "CuPtr{Ptr{T}}"
+4 = "CuPtr{Ptr{magma_int_t}}"
+
+# GEMV batched small square
+[api."magmablas_𝕏gemv_batched_smallsq".argtypes]
+4 = "CuPtr{Ptr{T}}"
+6 = "CuPtr{Ptr{T}}"
+9 = "CuPtr{Ptr{T}}"
+
+# GEQRF batched small square
+[api."magma_𝕏geqrf_batched_smallsq".argtypes]
+2 = "CuPtr{Ptr{T}}"
+6 = "CuPtr{Ptr{T}}"
+
+# TRSM small batched
+[api."magmablas_𝕏trsm_small_batched".argtypes]
+8 = "CuPtr{Ptr{T}}"
+12 = "CuPtr{Ptr{T}}"
+
+# GEMM batched (magmablas prefix)
+[api."magmablas_𝕏gemm_batched".argtypes]
+7 = "CuPtr{Ptr{T}}"
+9 = "CuPtr{Ptr{T}}"
+12 = "CuPtr{Ptr{T}}"
+
+# TRMM batched
+[api."magmablas_𝕏trmm_batched".argtypes]
+8 = "CuPtr{Ptr{T}}"
+10 = "CuPtr{Ptr{T}}"
+
+# SYRK batched (real types only)
+[api."magma_𝕏syrk_batched".argtypes]
+6 = "CuPtr{Ptr{T}}"
+9 = "CuPtr{Ptr{T}}"
+
+# SYRK batched (magmablas prefix)
+[api."magmablas_𝕏syrk_batched".argtypes]
+6 = "CuPtr{Ptr{T}}"
+9 = "CuPtr{Ptr{T}}"
+
+# GEMV batched (magmablas prefix)
+[api."magmablas_𝕏gemv_batched".argtypes]
+5 = "CuPtr{Ptr{T}}"
+7 = "CuPtr{Ptr{T}}"
+10 = "CuPtr{Ptr{T}}"
